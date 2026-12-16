@@ -1,11 +1,12 @@
 # dsh
 
-两个自建模块的源码与文档：
+自建模块的源码、文档与安装包：
 
 | 模块 | 作用 | 入口 |
 |---|---|---|
 | **手机控制模块**（phone-control） | 在电脑上通过聊天/命令行控制手机：设闹钟、导航、开 App、点按、输入、截屏、执行 shell | [`phone-control/README.md`](phone-control/README.md) |
 | **开机动画模块**（bootanimation） | 用 KernelSU 模块替换 ColorOS 开机动画，支持全屏自定义视频 | [`bootanimation/README.md`](bootanimation/README.md) |
+| **SurfCore 安装包**（surfcore） | 本机 0.8.9 本地版安装包（含源码与安装脚本），可直接发给朋友安装 | [`surfcore/README.md`](surfcore/README.md) |
 
 详细原理与实现见 [`docs/`](docs/)：
 
@@ -28,6 +29,10 @@ dsh/
 │  │  └─ dsh-agent.sh        手机端常驻执行器（Termux + root 权限）
 │  └─ modules/
 │     └─ dsh-phone-agent-v1.0.7.zip   KernelSU 模块：开机以 root 拉起执行器
+├─ surfcore/
+│  ├─ README.md                        安装说明
+│  ├─ surfcore-install-kit-v0.8.9-local-20261216.zip
+│  └─ SHA256SUMS.txt                   校验值
 └─ bootanimation/
    ├─ README.md              文件用途表
    ├─ bootanimation.zip      最终动画包（ColorOS 私有格式）
@@ -51,6 +56,10 @@ node phone.mjs alarm hour=7 minute=20 label="高数 博学楼101"
 ### 开机动画
 
 把 `bootanimation/` 打包成 KernelSU 模块刷入，重启即可（见 `bootanimation/README.md`）。
+
+### SurfCore 安装包
+
+见 [`surfcore/README.md`](surfcore/README.md)：解压后双击 `2-安装.bat`。
 
 ## 安全说明
 
