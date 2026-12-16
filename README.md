@@ -6,6 +6,7 @@
 |---|---|---|
 | **手机控制模块**（phone-control） | 在电脑上通过聊天/命令行控制手机：设闹钟、导航、开 App、点按、输入、截屏、执行 shell | [`phone-control/README.md`](phone-control/README.md) |
 | **开机动画模块**（bootanimation） | 用 KernelSU 模块替换 ColorOS 开机动画，支持全屏自定义视频 | [`bootanimation/README.md`](bootanimation/README.md) |
+| **AOSP 安装器**（aosp_packageinstaller） | 用 AOSP 15.1.1 安装器替换 ColorOS 15 自带安装器；修复旧模块无限重试/不生效 | [`aosp_packageinstaller/README.md`](aosp_packageinstaller/README.md) |
 | **SurfCore 安装包**（surfcore） | 本机 0.8.9 本地版安装包（含源码与安装脚本），可直接发给朋友安装 | [`surfcore/README.md`](surfcore/README.md) |
 
 详细原理与实现见 [`docs/`](docs/)：
@@ -29,6 +30,10 @@ dsh/
 │  │  └─ dsh-agent.sh        手机端常驻执行器（Termux + root 权限）
 │  └─ modules/
 │     └─ dsh-phone-agent-v1.0.7.zip   KernelSU 模块：开机以 root 拉起执行器
+├─ aosp_packageinstaller/
+│  ├─ README.md                      问题分析、安装与回滚
+│  ├─ aosp_packageinstaller-v3-20261216.zip
+│  └─ SHA256SUMS.txt
 ├─ surfcore/
 │  ├─ README.md                        安装说明
 │  ├─ surfcore-install-kit-v0.8.9-local-20261216.zip
@@ -56,6 +61,10 @@ node phone.mjs alarm hour=7 minute=20 label="高数 博学楼101"
 ### 开机动画
 
 把 `bootanimation/` 打包成 KernelSU 模块刷入，重启即可（见 `bootanimation/README.md`）。
+
+### AOSP 安装器
+
+在 KernelSU 里刷入 [`aosp_packageinstaller/aosp_packageinstaller-v3-20261216.zip`](aosp_packageinstaller/aosp_packageinstaller-v3-20261216.zip)，重启即可；详见 [`aosp_packageinstaller/README.md`](aosp_packageinstaller/README.md)。
 
 ### SurfCore 安装包
 
